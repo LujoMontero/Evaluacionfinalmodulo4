@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+<title>Administrador de Usuarios — Evaluación Módulo 4</title>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </div>
+    <div>
+      <div class="brand-title">UserAdmin</div>
+      <div class="brand-sub">JSONPlaceholder API</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Métodos de clase</div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-btn" id="btn-1" onclick="app.listarNombres()">
+      <span class="nav-icon">01</span>
+      <span class="nav-text">Listar todos los nombres</span>
+    </button>
+    <button class="nav-btn" id="btn-2" onclick="app.buscarInfoBasica()">
+      <span class="nav-icon">02</span>
+      <span class="nav-text">Info básica por nombre</span>
+    </button>
+    <button class="nav-btn" id="btn-3" onclick="app.buscarDireccion()">
+      <span class="nav-icon">03</span>
+      <span class="nav-text">Dirección por nombre</span>
+    </button>
+    <button class="nav-btn" id="btn-4" onclick="app.buscarInfoAvanzada()">
+      <span class="nav-icon">04</span>
+      <span class="nav-text">Info avanzada por nombre</span>
+    </button>
+    <button class="nav-btn" id="btn-5" onclick="app.listarCompanias()">
+      <span class="nav-icon">05</span>
+      <span class="nav-text">Compañías y catchphrase</span>
+    </button>
+    <button class="nav-btn" id="btn-6" onclick="app.listarNombresOrdenados()">
+      <span class="nav-icon">06</span>
+      <span class="nav-text">Nombres alfabéticos</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="status-row" id="status-row">
+      <div class="status-dot loading" id="status-dot"></div>
+      <span id="status-text">Conectando…</span>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-label">Resultado</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-clear" onclick="limpiarResultado()">Limpiar</button>
+      <span class="endpoint-badge">GET /users</span>
+    </div>
+  </div>
+
+  <!-- Welcome / Output -->
+  <div class="output-area" id="output-area">
+    <div class="welcome">
+      <div class="welcome-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="welcome-title" id="welcome-title">Cargando datos…</div>
+      <div class="welcome-sub" id="welcome-sub">Realizando petición XHR a la API</div>
+    </div>
+  </div>
+
+  <!-- Console log -->
+  <div class="console-panel">
+    <div class="console-topbar">
+      <span class="console-label">// console.log</span>
+      <button class="btn-clear" onclick="limpiarConsola()">limpiar</button>
+    </div>
+    <div class="console-body" id="console-body">
+      <div class="clog info"><span class="clog-msg">Iniciando XMLHttpRequest → https://jsonplaceholder.typicode.com/users</span></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
